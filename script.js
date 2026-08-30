@@ -3,11 +3,7 @@
 ==========================================*/
 
 const words = [
-    "Business Information Systems Student",
-    "Shopify Developer",
-    "Web Developer",
-    "Python Programmer",
-    "UI / UX Enthusiast"
+    "Bachelor in Information Management Student"
 ];
 
 let wordIndex = 0;
