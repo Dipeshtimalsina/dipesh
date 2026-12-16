@@ -335,15 +335,28 @@ span {
     aspect-ratio: 1;
     padding: 7px;
     border-radius: 50%;
-    background: linear-gradient(135deg, var(--accent), var(--accent-secondary), #bc5cff);
-    animation: borderGlow 5s linear infinite;
+    background: linear-gradient(135deg, #36b8f5, #6875ff, #bc5cff);
+    background-size: 200% 200%;
+    animation: borderGlow 5s ease infinite;
     box-shadow: 0 0 45px rgba(54, 184, 245, 0.12);
 }
 
 @keyframes borderGlow {
-    50% {
-        filter: hue-rotate(60deg);
-    }
+    0% { background-position: 0% 50%; }
+    50% { background-position: 100% 50%; }
+    100% { background-position: 0% 50%; }
+}
+
+.profile-image {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: center;
+    border-radius: 50%;
+    border: 5px solid var(--bg);
+    filter: none !important;
+    mix-blend-mode: normal !important;
+    opacity: 1 !important;
 }
 
 .profile-image {
