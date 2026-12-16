@@ -1,79 +1,79 @@
+
 <!DOCTYPE html>
 <html lang="en">
-<head>
-<!-- Google tag (gtag.js) -->
-<script async src="https://www.googletagmanager.com/gtag/js?id=G-6LD3L364QJ"></script>
-<script>
-  window.dataLayer = window.dataLayer || [];
-  function gtag(){dataLayer.push(arguments);}
-  gtag('js', new Date());
 
-  gtag('config', 'G-6LD3L364QJ');
-</script>
+<head>
+    <!-- Google Analytics -->
+    <script async src="https://www.googletagmanager.com/gtag/js?id=G-6LD3L364QJ"></script>
+    <script>
+        window.dataLayer = window.dataLayer || [];
+        function gtag(){dataLayer.push(arguments);}
+        gtag('js', new Date());
+        gtag('config', 'G-6LD3L364QJ');
+    </script>
+
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#0b1220">
 
-    <title>Dipesh Timilsina | Portfolio</title>
+    <title>Dipesh Timilsina | Developer Portfolio</title>
 
-    <meta name="description" content="Official Portfolio of Dipesh Timilsina">
+    <meta name="description" content="Dipesh Timilsina's personal portfolio showcasing web development, programming, e-commerce and software projects.">
+
+    <meta name="author" content="Dipesh Timilsina">
 
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 
-    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&display=swap"
-        rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Poppins:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 
     <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css" rel="stylesheet">
 
     <link rel="stylesheet" href="style.css">
 
     <script src="script.js" defer></script>
-
 </head>
 
 <body>
 
-    <!--================ NAVBAR ================-->
+    <!-- NAVIGATION -->
 
-    <header>
+    <header class="site-header">
 
-        <nav>
+        <nav class="navbar">
 
-            <div class="logo">
+            <a href="#home" class="logo">
                 Dipesh<span>.</span>
-            </div>
+            </a>
 
-            <ul class="nav-links">
+            <ul class="nav-links" id="nav-links">
 
-                <li><a href="#home">Home</a></li>
-
+                <li><a href="#home" class="active">Home</a></li>
                 <li><a href="#about">About</a></li>
-
                 <li><a href="#skills">Skills</a></li>
-
                 <li><a href="#projects">Projects</a></li>
-
                 <li><a href="#education">Education</a></li>
-
                 <li><a href="#contact">Contact</a></li>
 
             </ul>
 
             <div class="nav-right">
 
-                <button id="theme-toggle">
-
+                <button id="theme-toggle" aria-label="Switch theme" title="Switch theme">
                     <i class="fa-solid fa-moon"></i>
-
                 </button>
 
-                <div class="hamburger">
+                <button class="hamburger"
+                    id="menu-toggle"
+                    aria-label="Open navigation menu"
+                    aria-expanded="false"
+                    aria-controls="nav-links">
 
                     <span></span>
                     <span></span>
                     <span></span>
 
-                </div>
+                </button>
 
             </div>
 
@@ -82,8 +82,7 @@
     </header>
 
 
-
-    <!--================ HERO ================-->
+    <!-- HERO -->
 
     <section class="hero" id="home">
 
@@ -91,174 +90,200 @@
 
             <div class="hero-text">
 
-                <p class="hello">
+                <div class="availability">
+                    <span class="status-dot"></span>
+                    Open to Opportunities
+                </div>
 
-                    👋 Hello, I'm
-
-                </p>
+                <p class="hello">Hello, I'm</p>
 
                 <h1>
-
                     Dipesh <span>Timilsina</span>
-
                 </h1>
 
                 <h2>
-
-                    <span id="typing"></span>
-
+                    <span id="typing"></span><span class="typing-cursor">|</span>
                 </h2>
 
                 <p class="description">
-
-                    I build beautiful websites, Shopify stores,
-                    and software solutions that combine creativity
-                    with technology.
-
+                    I enjoy building modern websites, e-commerce platforms
+                    and software solutions that combine creativity,
+                    functionality and technology.
                 </p>
 
                 <div class="hero-buttons">
 
-                    <a href="#projects" class="btn">
-
-                        View Projects
-
+                    <a href="#projects" class="btn primary-btn">
+                        Explore My Work
+                        <i class="fa-solid fa-arrow-up-right-from-square"></i>
                     </a>
 
-                    <a href="#" class="btn secondary">
-
-                        Download CV
-
+                    <a href="#contact" class="btn secondary-btn">
+                        Get In Touch
+                        <i class="fa-regular fa-paper-plane"></i>
                     </a>
 
                 </div>
 
                 <div class="socials">
 
-                    <a href="#"><i class="fab fa-github"></i></a>
+                    <a href="https://github.com/Dipeshtimalsina/"
+                       target="_blank"
+                       rel="noopener noreferrer"
+                       aria-label="GitHub">
+                        <i class="fab fa-github"></i>
+                    </a>
 
-                    <a href="#"><i class="fab fa-linkedin"></i></a>
+                    <a href="#"
+                       aria-label="LinkedIn">
+                        <i class="fab fa-linkedin-in"></i>
+                    </a>
 
-                    <a href="#"><i class="fab fa-instagram"></i></a>
+                    <a href="#"
+                       aria-label="Instagram">
+                        <i class="fab fa-instagram"></i>
+                    </a>
 
-                    <a href="#"><i class="fas fa-envelope"></i></a>
+                    <a href="#contact"
+                       aria-label="Contact">
+                        <i class="fas fa-envelope"></i>
+                    </a>
 
                 </div>
 
             </div>
-
 
 
             <div class="hero-image">
 
+                <div class="image-glow"></div>
+
                 <div class="image-circle">
 
-                    <img src="images/profile.png" alt="Dipesh Timilsina">
+                    <img src="images/profile.png"
+                         alt="Portrait of Dipesh Timilsina">
 
+                </div>
+
+                <div class="floating-tag tag-one">
+                    <i class="fa-solid fa-code"></i>
+                    Web Development
+                </div>
+
+                <div class="floating-tag tag-two">
+                    <i class="fa-solid fa-laptop-code"></i>
+                    Creative Solutions
                 </div>
 
             </div>
 
         </div>
 
+        <a href="#about" class="scroll-indicator" aria-label="Scroll to about section">
+            <i class="fa-solid fa-chevron-down"></i>
+        </a>
+
     </section>
 
 
-
-    <!--================ ABOUT ================-->
+    <!-- ABOUT -->
 
     <section class="about section" id="about">
 
-        <h2 class="section-title">
+        <div class="section-heading">
+            <span class="section-label">GET TO KNOW ME</span>
+            <h2 class="section-title">About <span>Me</span></h2>
+            <p class="section-subtitle">
+                A little introduction about who I am and what I do.
+            </p>
+        </div>
 
-            About Me
+        <div class="about-content">
 
-        </h2>
+            <p>
+                I'm Dipesh Timilsina, an Information Management graduate
+                with a strong interest in web development, programming,
+                e-commerce and UI/UX design.
+            </p>
 
-        <p>
+            <p>
+                I enjoy turning ideas into functional digital experiences.
+                Through academic and personal projects, I've developed
+                practical experience in building websites, working with
+                databases and exploring software solutions.
+            </p>
 
-            I'm Dipesh Timilsina, a Business Information Systems student with a passion
-            for web development, Shopify, programming and UI/UX design.
+            <p>
+                I'm continuously learning, improving my technical skills
+                and looking forward to opportunities where I can contribute,
+                collaborate and grow as an IT professional.
+            </p>
 
-            I enjoy creating elegant, responsive websites while continuously learning
-            modern technologies.
-
-        </p>
+        </div>
 
     </section>
 
 
-
-    <!--================ SKILLS ================-->
+    <!-- SKILLS -->
 
     <section class="skills section" id="skills">
 
-        <h2 class="section-title">
-
-            Skills
-
-        </h2>
+        <div class="section-heading">
+            <span class="section-label">WHAT I WORK WITH</span>
+            <h2 class="section-title">My <span>Skills</span></h2>
+            <p class="section-subtitle">
+                Technologies and tools I have worked with.
+            </p>
+        </div>
 
         <div class="skills-container">
 
             <div class="skill">
-
-                <p>HTML</p>
-
-                <div class="bar">
-                    <span style="width:95%"></span>
+                <div class="skill-info">
+                    <span><i class="fa-brands fa-html5"></i> HTML</span>
+                    <span>95%</span>
                 </div>
-
+                <div class="bar"><span style="--level:95%"></span></div>
             </div>
 
             <div class="skill">
-
-                <p>CSS</p>
-
-                <div class="bar">
-                    <span style="width:90%"></span>
+                <div class="skill-info">
+                    <span><i class="fa-brands fa-css3-alt"></i> CSS</span>
+                    <span>90%</span>
                 </div>
-
+                <div class="bar"><span style="--level:90%"></span></div>
             </div>
 
             <div class="skill">
-
-                <p>JavaScript</p>
-
-                <div class="bar">
-                    <span style="width:80%"></span>
+                <div class="skill-info">
+                    <span><i class="fa-brands fa-js"></i> JavaScript</span>
+                    <span>80%</span>
                 </div>
-
+                <div class="bar"><span style="--level:80%"></span></div>
             </div>
 
             <div class="skill">
-
-                <p>Python</p>
-
-                <div class="bar">
-                    <span style="width:88%"></span>
+                <div class="skill-info">
+                    <span><i class="fa-brands fa-python"></i> Python</span>
+                    <span>88%</span>
                 </div>
-
+                <div class="bar"><span style="--level:88%"></span></div>
             </div>
 
             <div class="skill">
-
-                <p>Shopify</p>
-
-                <div class="bar">
-                    <span style="width:92%"></span>
+                <div class="skill-info">
+                    <span><i class="fa-solid fa-store"></i> Shopify</span>
+                    <span>92%</span>
                 </div>
-
+                <div class="bar"><span style="--level:92%"></span></div>
             </div>
 
             <div class="skill">
-
-                <p>SQL</p>
-
-                <div class="bar">
-                    <span style="width:78%"></span>
+                <div class="skill-info">
+                    <span><i class="fa-solid fa-database"></i> SQL</span>
+                    <span>78%</span>
                 </div>
-
+                <div class="bar"><span style="--level:78%"></span></div>
             </div>
 
         </div>
@@ -266,115 +291,149 @@
     </section>
 
 
-
-    <!--================ PROJECTS ================-->
+    <!-- PROJECTS -->
 
     <section class="projects section" id="projects">
 
-        <h2 class="section-title">
-
-            Featured Projects
-
-        </h2>
+        <div class="section-heading">
+            <span class="section-label">SOME OF MY WORK</span>
+            <h2 class="section-title">Featured <span>Projects</span></h2>
+            <p class="section-subtitle">
+                A selection of projects I've worked on.
+            </p>
+        </div>
 
         <div class="project-grid">
 
+            <!-- SHOPIFY - NOT CLICKABLE -->
+
             <div class="project-card">
 
-                <i class="fas fa-store"></i>
+                <div class="project-icon">
+                    <i class="fa-solid fa-store"></i>
+                </div>
 
-                <h3>
+                <span class="project-category">E-COMMERCE</span>
 
-                    Shopify Fashion Store
-
-                </h3>
+                <h3>Shopify Fashion Store</h3>
 
                 <p>
-
-                    A complete fashion e-commerce website built using Shopify.
-
+                    A fashion e-commerce website built using Shopify,
+                    featuring men's and women's fashion products.
                 </p>
+
+                <div class="project-footer">
+                    <span>Shopify</span>
+                    <span>Online Store</span>
+                </div>
 
             </div>
 
 
+            <!-- PORTFOLIO - CLICKABLE -->
 
-            <div class="project-card">
+            <a href="https://github.com/Dipeshtimalsina/dipesh"
+               class="project-card project-link"
+               target="_blank"
+               rel="noopener noreferrer"
+               aria-label="View Portfolio Website source code on GitHub">
 
-                <i class="fas fa-code"></i>
+                <div class="project-icon">
+                    <i class="fa-solid fa-code"></i>
+                </div>
 
-                <h3>
+                <span class="project-category">WEB DEVELOPMENT</span>
 
-                    Portfolio Website
-
-                </h3>
-
-                <p>
-
-                    Responsive portfolio designed using HTML, CSS & JavaScript.
-
-                </p>
-
-            </div>
-
-
-
-            <div class="project-card">
-
-                <i class="fab fa-python"></i>
-
-                <h3>
-
-                    Python Programming
-
-                </h3>
+                <h3>Portfolio Website</h3>
 
                 <p>
-
-                    Collection of academic and personal Python projects.
-
+                    A responsive personal portfolio developed using
+                    HTML, CSS and JavaScript to showcase my work and skills.
                 </p>
 
-            </div>
+                <div class="project-footer">
+                    <span>HTML</span>
+                    <span>CSS</span>
+                    <span>JavaScript</span>
+                    <i class="fa-solid fa-arrow-up-right-from-square project-arrow"></i>
+                </div>
+
+            </a>
+
+
+            <!-- APPOINTMENT SCHEDULER - CLICKABLE -->
+
+            <a href="https://appointmentscheduler.ethiodeploy.app/"
+               class="project-card project-link"
+               target="_blank"
+               rel="noopener noreferrer"
+               aria-label="Open Appointment Scheduler live website">
+
+                <div class="project-icon">
+                    <i class="fa-solid fa-calendar-check"></i>
+                </div>
+
+                <span class="project-category">WEB APPLICATION</span>
+
+                <h3>Appointment Scheduler</h3>
+
+                <p>
+                    A clinic appointment management system developed
+                    using PHP and MySQL, with patient, doctor and
+                    administrator functionality.
+                </p>
+
+                <div class="project-footer">
+                    <span>PHP</span>
+                    <span>MySQL</span>
+                    <span>Tailwind CSS</span>
+                    <i class="fa-solid fa-arrow-up-right-from-square project-arrow"></i>
+                </div>
+
+            </a>
 
         </div>
 
     </section>
 
 
-
-    <!--================ EDUCATION ================-->
+    <!-- EDUCATION -->
 
     <section class="education section" id="education">
 
-        <h2 class="section-title">
-
-            Education
-
-        </h2>
+        <div class="section-heading">
+            <span class="section-label">MY ACADEMIC JOURNEY</span>
+            <h2 class="section-title">My <span>Education</span></h2>
+            <p class="section-subtitle">
+                My educational background.
+            </p>
+        </div>
 
         <div class="timeline">
 
             <div class="timeline-item">
 
-                <h3>
+                <div class="timeline-icon">
+                    <i class="fa-solid fa-graduation-cap"></i>
+                </div>
 
-                    Bachelor in Business Information Systems
+                <div class="timeline-content">
 
-                </h3>
+                    <span class="education-status">FINAL RESULTS AWAITED</span>
 
-                <span>
+                    <h3>Bachelor of Information Management (BIM)</h3>
 
-                    Tribhuvan University
+                    <span class="institution">
+                        Tribhuvan University
+                    </span>
 
-                </span>
+                    <p>
+                        Completed final semester examinations, awaiting
+                        results. Academic focus includes Information Systems,
+                        Programming, Data Analytics and E-Commerce.
+                    </p>
 
-                <p>
-
-                    Currently pursuing undergraduate studies with focus on
-                    Information Systems, Programming, Data Analytics and E-Commerce.
-
-                </p>
+                </div>
 
             </div>
 
@@ -383,29 +442,45 @@
     </section>
 
 
-
-    <!--================ CONTACT ================-->
+    <!-- CONTACT -->
 
     <section class="contact section" id="contact">
 
-        <h2 class="section-title">
+        <div class="section-heading">
+            <span class="section-label">LET'S CONNECT</span>
+            <h2 class="section-title">Get In <span>Touch</span></h2>
+            <p class="section-subtitle">
+                Have an opportunity or just want to connect? Feel free to reach out.
+            </p>
+        </div>
 
-            Contact Me
+        <form class="contact-form" id="contact-form">
 
-        </h2>
+            <div class="form-row">
 
-        <form>
+                <input type="text"
+                       name="name"
+                       placeholder="Your Name"
+                       aria-label="Your Name"
+                       required>
 
-            <input type="text" placeholder="Your Name">
+                <input type="email"
+                       name="email"
+                       placeholder="Email Address"
+                       aria-label="Email Address"
+                       required>
 
-            <input type="email" placeholder="Email Address">
+            </div>
 
-            <textarea rows="6" placeholder="Write your message..."></textarea>
+            <textarea name="message"
+                      rows="6"
+                      placeholder="Write your message..."
+                      aria-label="Your Message"
+                      required></textarea>
 
-            <button class="btn">
-
+            <button type="submit" class="btn primary-btn">
                 Send Message
-
+                <i class="fa-regular fa-paper-plane"></i>
             </button>
 
         </form>
@@ -413,19 +488,23 @@
     </section>
 
 
-
-    <!--================ FOOTER ================-->
+    <!-- FOOTER -->
 
     <footer>
 
+        <a href="#home" class="footer-logo">
+            Dipesh<span>.</span>
+        </a>
+
         <p>
-
-            © 2026 Dipesh Timilsina • All Rights Reserved
-
+            © 2026 Dipesh Timilsina. All Rights Reserved.
         </p>
+
+        <a href="#home" class="back-to-top" aria-label="Back to top">
+            <i class="fa-solid fa-arrow-up"></i>
+        </a>
 
     </footer>
 
 </body>
-
 </html>
