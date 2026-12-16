@@ -1,255 +1,367 @@
-/*==========================================
-  TYPING ANIMATION
-==========================================*/
 
-const words = [
-    "Bachelor in Information Management Student"
-];
+/* =========================================
+   DIPESH TIMILSINA - PORTFOLIO JAVASCRIPT
+========================================= */
 
-let wordIndex = 0;
-let charIndex = 0;
-let deleting = false;
+document.addEventListener("DOMContentLoaded", () => {
 
-const typing = document.getElementById("typing");
+    /* =====================================
+       TYPING ANIMATION
+    ===================================== */
 
-function typeEffect() {
+    const words = [
+        "BIM Graduate",
+        "Web Developer",
+        "Aspiring IT Professional",
+        "Building Digital Experiences"
+    ];
 
-    const current = words[wordIndex];
+    const typing = document.getElementById("typing");
 
-    if (!deleting) {
+    let wordIndex = 0;
+    let charIndex = 0;
+    let deleting = false;
 
-        typing.textContent = current.substring(0, charIndex + 1);
+    function typeEffect() {
 
-        charIndex++;
+        if (!typing) return;
 
-        if (charIndex === current.length) {
+        const current = words[wordIndex];
 
-            deleting = true;
+        if (!deleting) {
 
-            setTimeout(typeEffect, 1500);
+            typing.textContent = current.substring(0, charIndex + 1);
+            charIndex++;
 
-            return;
+            if (charIndex === current.length) {
 
-        }
+                deleting = true;
 
-    } else {
+                setTimeout(typeEffect, 1700);
+                return;
 
-        typing.textContent = current.substring(0, charIndex - 1);
+            }
 
-        charIndex--;
+        } else {
 
-        if (charIndex === 0) {
+            typing.textContent = current.substring(0, charIndex - 1);
+            charIndex--;
 
-            deleting = false;
+            if (charIndex === 0) {
 
-            wordIndex++;
-
-            if (wordIndex >= words.length) {
-
-                wordIndex = 0;
+                deleting = false;
+                wordIndex = (wordIndex + 1) % words.length;
 
             }
 
         }
 
-    }
-
-    setTimeout(typeEffect, deleting ? 50 : 100);
-
-}
-
-typeEffect();
-
-
-/*==========================================
-  DARK / LIGHT MODE
-==========================================*/
-
-const themeButton = document.getElementById("theme-toggle");
-
-themeButton.addEventListener("click", () => {
-
-    document.body.classList.toggle("light");
-
-    const icon = themeButton.querySelector("i");
-
-    if (document.body.classList.contains("light")) {
-
-        icon.classList.remove("fa-moon");
-        icon.classList.add("fa-sun");
-
-    } else {
-
-        icon.classList.remove("fa-sun");
-        icon.classList.add("fa-moon");
+        setTimeout(typeEffect, deleting ? 35 : 85);
 
     }
 
-});
+    typeEffect();
 
 
-/*==========================================
-  MOBILE MENU
-==========================================*/
+    /* =====================================
+       DARK / LIGHT MODE
+    ===================================== */
 
-const hamburger = document.querySelector(".hamburger");
+    const themeButton = document.getElementById("theme-toggle");
 
-const navLinks = document.querySelector(".nav-links");
+    const themeIcon = themeButton?.querySelector("i");
 
-hamburger.addEventListener("click", () => {
+    function setTheme(theme) {
 
-    navLinks.classList.toggle("active");
+        const isLight = theme === "light";
 
-});
+        document.body.classList.toggle("light", isLight);
 
+        if (themeIcon) {
 
-/*==========================================
-  CLOSE MENU WHEN LINK IS CLICKED
-==========================================*/
+            themeIcon.className = isLight
+                ? "fa-solid fa-sun"
+                : "fa-solid fa-moon";
 
-document.querySelectorAll(".nav-links a").forEach(link => {
+        }
 
-    link.addEventListener("click", () => {
+        themeButton?.setAttribute(
+            "aria-label",
+            isLight ? "Switch to dark mode" : "Switch to light mode"
+        );
 
-        navLinks.classList.remove("active");
+        const themeMeta = document.querySelector(
+            'meta[name="theme-color"]'
+        );
+
+        if (themeMeta) {
+            themeMeta.setAttribute(
+                "content",
+                isLight ? "#f5f8fc" : "#0b1220"
+            );
+        }
+
+    }
+
+    let savedTheme = "dark";
+
+    try {
+        savedTheme = localStorage.getItem("portfolio-theme") || "dark";
+    } catch (error) {
+        savedTheme = "dark";
+    }
+
+    setTheme(savedTheme);
+
+    themeButton?.addEventListener("click", () => {
+
+        const newTheme = document.body.classList.contains("light")
+            ? "dark"
+            : "light";
+
+        setTheme(newTheme);
+
+        try {
+            localStorage.setItem("portfolio-theme", newTheme);
+        } catch (error) {
+            // Theme still works if storage is unavailable.
+        }
 
     });
 
-});
+
+    /* =====================================
+       MOBILE NAVIGATION
+    ===================================== */
+
+    const hamburger = document.getElementById("menu-toggle");
+    const navLinks = document.getElementById("nav-links");
+
+    function closeMenu() {
+
+        navLinks?.classList.remove("active");
+        hamburger?.classList.remove("active");
+
+        hamburger?.setAttribute("aria-expanded", "false");
+        hamburger?.setAttribute("aria-label", "Open navigation menu");
+
+    }
+
+    hamburger?.addEventListener("click", () => {
+
+        const isOpen = navLinks.classList.toggle("active");
+
+        hamburger.classList.toggle("active", isOpen);
+
+        hamburger.setAttribute("aria-expanded", String(isOpen));
+
+        hamburger.setAttribute(
+            "aria-label",
+            isOpen ? "Close navigation menu" : "Open navigation menu"
+        );
+
+    });
+
+    document.querySelectorAll(".nav-links a").forEach(link => {
+
+        link.addEventListener("click", closeMenu);
+
+    });
+
+    document.addEventListener("click", (event) => {
+
+        if (
+            navLinks?.classList.contains("active") &&
+            !event.target.closest(".navbar")
+        ) {
+            closeMenu();
+        }
+
+    });
+
+    document.addEventListener("keydown", (event) => {
+
+        if (event.key === "Escape") {
+            closeMenu();
+        }
+
+    });
 
 
-/*==========================================
-  SCROLL REVEAL
-==========================================*/
+    /* =====================================
+       SCROLL REVEAL
+    ===================================== */
 
-const sections = document.querySelectorAll(".section");
+    const sections = document.querySelectorAll(".section");
 
-const reveal = () => {
+    if ("IntersectionObserver" in window) {
 
-    const trigger = window.innerHeight * 0.85;
+        const revealObserver = new IntersectionObserver(
+            (entries, observer) => {
 
-    sections.forEach(section => {
+                entries.forEach(entry => {
 
-        const top = section.getBoundingClientRect().top;
+                    if (entry.isIntersecting) {
 
-        if (top < trigger) {
+                        entry.target.classList.add("show");
 
+                        observer.unobserve(entry.target);
+
+                    }
+
+                });
+
+            },
+            {
+                threshold: 0.08
+            }
+        );
+
+        sections.forEach(section => {
+            revealObserver.observe(section);
+        });
+
+    } else {
+
+        sections.forEach(section => {
             section.classList.add("show");
-
-        }
-
-    });
-
-};
-
-window.addEventListener("scroll", reveal);
-
-reveal();
-
-
-/*==========================================
-  ACTIVE NAVIGATION
-==========================================*/
-
-const navItems = document.querySelectorAll(".nav-links a");
-
-window.addEventListener("scroll", () => {
-
-    let current = "";
-
-    document.querySelectorAll("section").forEach(section => {
-
-        const sectionTop = section.offsetTop - 150;
-
-        if (pageYOffset >= sectionTop) {
-
-            current = section.getAttribute("id");
-
-        }
-
-    });
-
-    navItems.forEach(link => {
-
-        link.classList.remove("active");
-
-        if (link.getAttribute("href") === "#" + current) {
-
-            link.classList.add("active");
-
-        }
-
-    });
-
-});
-
-
-const card = document.querySelector(".image-circle");
-
-card.addEventListener("mousemove",(e)=>{
-
-    const rect = card.getBoundingClientRect();
-
-    const x = e.clientX - rect.left;
-
-    const y = e.clientY - rect.top;
-
-    const rotateY = ((x / rect.width) - 0.5) * 20;
-
-    const rotateX = ((rect.height / 2 - y) / rect.height) * 20;
-
-    card.style.transform =
-        `rotateX(${rotateX}deg) rotateY(${rotateY}deg)`;
-
-});
-
-card.addEventListener("mouseleave",()=>{
-
-    card.style.transform="rotateX(0deg) rotateY(0deg)";
-
-});
-
-
-/*==========================================
-  NAVBAR SHADOW ON SCROLL
-==========================================*/
-
-const header = document.querySelector("header");
-
-window.addEventListener("scroll", () => {
-
-    if (window.scrollY > 50) {
-
-        header.style.boxShadow = "0 20px 45px rgba(0,0,0,.45)";
-
-    } else {
-
-        header.style.boxShadow = "0 12px 35px rgba(0,0,0,.25)";
+        });
 
     }
 
-});
+
+    /* =====================================
+       ACTIVE NAVIGATION
+    ===================================== */
+
+    const navItems = document.querySelectorAll(".nav-links a");
+
+    const pageSections = document.querySelectorAll(
+        "section[id]"
+    );
+
+    if ("IntersectionObserver" in window) {
+
+        const navigationObserver = new IntersectionObserver(
+            (entries) => {
+
+                entries.forEach(entry => {
+
+                    if (entry.isIntersecting) {
+
+                        const currentId = entry.target.id;
+
+                        navItems.forEach(link => {
+
+                            const isActive =
+                                link.getAttribute("href") === "#" + currentId;
+
+                            link.classList.toggle("active", isActive);
+
+                        });
+
+                    }
+
+                });
+
+            },
+            {
+                rootMargin: "-25% 0px -65% 0px"
+            }
+        );
+
+        pageSections.forEach(section => {
+            navigationObserver.observe(section);
+        });
+
+    }
 
 
-/*==========================================
-  BUTTON RIPPLE EFFECT
-==========================================*/
+    /* =====================================
+       PROFILE IMAGE 3D TILT
+    ===================================== */
 
-document.querySelectorAll(".btn").forEach(button => {
+    const profileCard = document.querySelector(".image-circle");
 
-    button.addEventListener("mouseenter", () => {
+    const supportsFinePointer = window.matchMedia(
+        "(hover: hover) and (pointer: fine)"
+    );
 
-        button.style.transform = "translateY(-5px) scale(1.03)";
+    if (profileCard && supportsFinePointer.matches) {
+
+        profileCard.addEventListener("mousemove", (event) => {
+
+            const rect = profileCard.getBoundingClientRect();
+
+            const x = event.clientX - rect.left;
+            const y = event.clientY - rect.top;
+
+            const rotateY = ((x / rect.width) - 0.5) * 12;
+
+            const rotateX = ((rect.height / 2 - y) / rect.height) * 12;
+
+            profileCard.style.transform =
+                `rotateX(${rotateX}deg) rotateY(${rotateY}deg)`;
+
+        });
+
+        profileCard.addEventListener("mouseleave", () => {
+
+            profileCard.style.transform =
+                "rotateX(0deg) rotateY(0deg)";
+
+        });
+
+    }
+
+
+    /* =====================================
+       NAVBAR SCROLL EFFECT
+    ===================================== */
+
+    const header = document.querySelector(".site-header");
+
+    function updateHeader() {
+
+        if (!header) return;
+
+        header.style.boxShadow = window.scrollY > 40
+            ? "0 15px 40px rgba(0,0,0,0.35)"
+            : "";
+
+    }
+
+    window.addEventListener("scroll", updateHeader, {
+        passive: true
+    });
+
+    updateHeader();
+
+
+    /* =====================================
+       CONTACT FORM
+    ===================================== */
+
+    const contactForm = document.getElementById("contact-form");
+
+    contactForm?.addEventListener("submit", (event) => {
+
+        event.preventDefault();
+
+        alert(
+            "Thank you for your interest! The contact form is not connected to a messaging service yet. Please contact me through my social links."
+        );
 
     });
 
-    button.addEventListener("mouseleave", () => {
 
-        button.style.transform = "translateY(0) scale(1)";
+    /* =====================================
+       CONSOLE MESSAGE
+    ===================================== */
 
-    });
+    console.log(
+        "%cWelcome to Dipesh's Portfolio 🚀",
+        "color:#38bdf8;font-size:20px;font-weight:bold;"
+    );
 
 });
-
-
-console.log("%cWelcome to Dipesh's Portfolio 🚀", "color:#38bdf8;font-size:20px;font-weight:bold;");
